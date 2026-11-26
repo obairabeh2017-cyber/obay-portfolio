@@ -1,7 +1,9 @@
 import type React from "react"
-import type { Metadata } from "next"
-import { Anton, Oswald } from "next/font/google"
+import type { Metadata, Viewport } from "next"
+import { Anton, IBM_Plex_Sans_Arabic } from "next/font/google"
 import localFont from "next/font/local"
+import { GeistSans } from "geist/font/sans"
+import { GeistMono } from "geist/font/mono"
 import "./globals.css"
 
 const anton = Anton({
@@ -11,21 +13,45 @@ const anton = Anton({
   variable: "--font-anton",
 })
 
-const oswald = Oswald({
-  subsets: ["latin"],
+// only fetched once Arabic text is actually on screen (unicode-range), so no preload
+const plexArabic = IBM_Plex_Sans_Arabic({
+  weight: ["400", "500", "600", "700"],
+  subsets: ["arabic"],
   display: "swap",
-  variable: "--font-oswald",
+  preload: false,
+  variable: "--font-plex-arabic",
 })
 
 const lalezar = localFont({
   src: "./fonts/Lalezar-Regular.ttf",
   display: "swap",
-  variable: "--font-arabic",
+  variable: "--font-lalezar",
 })
 
+const title = "Obay | أُبي — Video Editor & Motion Designer"
+const description = "Creative video editing and motion design portfolio by Obay (sta4arr)"
+
 export const metadata: Metadata = {
-  title: "Obay | أُبي - Video Editor & Motion Designer",
-  description: "Creative video editing and motion design portfolio by Obay (sta4arr)",
+  title,
+  description,
+  icons: { icon: { url: "/sunflower-icon.svg", type: "image/svg+xml" } },
+  openGraph: {
+    title,
+    description,
+    type: "website",
+    images: [{ url: "/hero-banner.jpg", width: 1920, height: 1080, alt: "أهلاً! Hi! — Obay" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: ["/hero-banner.jpg"],
+  },
+}
+
+export const viewport: Viewport = {
+  themeColor: "#f4ead6",
+  colorScheme: "light",
 }
 
 export default function RootLayout({
@@ -36,7 +62,8 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${anton.variable} ${oswald.variable} ${lalezar.variable} antialiased`}
+      dir="ltr"
+      className={`${anton.variable} ${plexArabic.variable} ${lalezar.variable} ${GeistSans.variable} ${GeistMono.variable} antialiased`}
     >
       <body className="font-sans">{children}</body>
     </html>
