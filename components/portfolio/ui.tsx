@@ -199,6 +199,7 @@ export function YtThumb({
 }: { id: string; alt: string; className?: string } & Omit<ComponentPropsWithoutRef<"img">, "src" | "alt">) {
   const hq = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`
   const [src, setSrc] = useState(`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`)
+  const [failed, setFailed] = useState(false)
   const ref = useRef<HTMLImageElement>(null)
 
   // YouTube answers a missing maxres frame with a 120×90 grey placeholder
@@ -206,6 +207,9 @@ export function YtThumb({
     if (img && img.complete && img.naturalWidth > 0 && img.naturalWidth <= 120 && img.src !== hq) setSrc(hq)
   }
   useEffect(() => check(ref.current))
+
+  // if YouTube can't be reached at all, show the card's own ground instead of a broken image
+  if (failed) return null
 
   return (
     <img
@@ -216,7 +220,7 @@ export function YtThumb({
       decoding="async"
       className={className}
       onLoad={(e) => check(e.currentTarget)}
-      onError={() => src !== hq && setSrc(hq)}
+      onError={() => (src !== hq ? setSrc(hq) : setFailed(true))}
       {...rest}
     />
   )
