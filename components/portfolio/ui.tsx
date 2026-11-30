@@ -5,7 +5,6 @@ import {
   useEffect,
   useRef,
   useState,
-  type ComponentPropsWithoutRef,
   type ElementType,
   type PointerEvent as ReactPointerEvent,
   type ReactNode,
@@ -186,43 +185,6 @@ export function SectionLabel({ children, className }: { children: ReactNode; cla
       <SunflowerIcon className="h-[18px] w-[18px] shrink-0 text-sun" />
       <span>{children}</span>
     </p>
-  )
-}
-
-/* ---------- YouTube thumbnail with graceful quality fallback ---------- */
-
-export function YtThumb({
-  id,
-  alt,
-  className,
-  ...rest
-}: { id: string; alt: string; className?: string } & Omit<ComponentPropsWithoutRef<"img">, "src" | "alt">) {
-  const hq = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`
-  const [src, setSrc] = useState(`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`)
-  const [failed, setFailed] = useState(false)
-  const ref = useRef<HTMLImageElement>(null)
-
-  // YouTube answers a missing maxres frame with a 120×90 grey placeholder
-  const check = (img: HTMLImageElement | null) => {
-    if (img && img.complete && img.naturalWidth > 0 && img.naturalWidth <= 120 && img.src !== hq) setSrc(hq)
-  }
-  useEffect(() => check(ref.current))
-
-  // if YouTube can't be reached at all, show the card's own ground instead of a broken image
-  if (failed) return null
-
-  return (
-    <img
-      ref={ref}
-      src={src}
-      alt={alt}
-      loading="lazy"
-      decoding="async"
-      className={className}
-      onLoad={(e) => check(e.currentTarget)}
-      onError={() => (src !== hq ? setSrc(hq) : setFailed(true))}
-      {...rest}
-    />
   )
 }
 

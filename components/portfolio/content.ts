@@ -33,14 +33,8 @@ export const copy = {
       label: "Selected Work",
       title: "RECENT WORK",
       item: "Work",
-      play: "Play",
       channel: "YouTube channel",
       projects: "projects",
-      thumbs: {
-        label: "Thumbnails & Artwork",
-        title: "MADE TO BE CLICKED",
-        open: "View",
-      },
     },
     about: {
       label: "About",
@@ -63,7 +57,6 @@ export const copy = {
       wa: "Message me",
     },
     footer: { rights: "All rights reserved.", made: "Made with passion", top: "Back to top" },
-    modal: { close: "Close", next: "Next", prev: "Previous" },
   },
   ar: {
     nav: {
@@ -94,14 +87,8 @@ export const copy = {
       label: "نماذج من أعمالي",
       title: "أحدث المشاريع",
       item: "عمل",
-      play: "تشغيل",
       channel: "قناتي على يوتيوب",
       projects: "مشاريع",
-      thumbs: {
-        label: "صور مصغّرة وتصاميم",
-        title: "تصاميم تشدّ العين",
-        open: "عرض",
-      },
     },
     about: {
       label: "من أنا",
@@ -124,7 +111,6 @@ export const copy = {
       wa: "راسلني مباشرة",
     },
     footer: { rights: "جميع الحقوق محفوظة.", made: "صُنع بشغف", top: "للأعلى" },
-    modal: { close: "إغلاق", next: "التالي", prev: "السابق" },
   },
 } as const
 
@@ -141,34 +127,6 @@ export const VIDEOS = [
   "0NP4aEzKxhU",
   "EiiYnmJUdrk",
   "jLtxEB4f_dE",
-] as const
-
-/* Obay's own illustrations & thumbnails (shown untouched) */
-export const ARTWORK = [
-  {
-    src: "/hero-banner.jpg",
-    w: 1920,
-    h: 1080,
-    alt: { en: "“Ahlan! Hi!” — Obay greeting banner", ar: "«أهلاً! Hi!» — تصميم ترحيب أُبي" },
-  },
-  {
-    src: "/motion-graphics-thumbnail.png",
-    w: 946,
-    h: 532,
-    alt: { en: "Illustrated thumbnail — Mashaheer Al-Fils", ar: "صورة مصغّرة مرسومة — مشاهير الفلس" },
-  },
-  {
-    src: "/gaming-video-thumbnail.png",
-    w: 1280,
-    h: 720,
-    alt: { en: "Gaming video thumbnail", ar: "صورة مصغّرة لفيديو عن أجهزة الألعاب" },
-  },
-  {
-    src: "/islamic-story-thumbnail.png",
-    w: 1280,
-    h: 720,
-    alt: { en: "Story thumbnail — Uwais Al-Qarni", ar: "صورة مصغّرة — قصة أويس القرني" },
-  },
 ] as const
 
 /* Client logos are white/grey artwork — each sits on the tile colour it reads best on. */

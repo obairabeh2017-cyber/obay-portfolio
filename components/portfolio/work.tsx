@@ -1,29 +1,13 @@
 "use client"
 
-import { ArrowUpRight, Play, Youtube } from "lucide-react"
-import { cn } from "@/lib/utils"
-import { ARTWORK, VIDEOS } from "./content"
+import { ArrowUpRight, Youtube } from "lucide-react"
+import { VIDEOS } from "./content"
 import { useLang } from "./lang"
-import { useMedia, type MediaItem } from "./media-modal"
-import { SeedField } from "./sunflower"
-import { pad, Reveal, SectionLabel, SplitWords, YtThumb } from "./ui"
-
-/* bento layout on large screens: one hero cut + a rhythm of 2 / 3 / 2 */
-const SPAN = [
-  "sm:col-span-2 lg:col-span-4 lg:row-span-2",
-  "lg:col-span-2",
-  "lg:col-span-2",
-  "lg:col-span-2",
-  "lg:col-span-2",
-  "lg:col-span-2",
-  "lg:col-span-3",
-  "sm:col-span-2 lg:col-span-3",
-]
+import { SeedField, SunflowerIcon } from "./sunflower"
+import { pad, Reveal, SectionLabel, SplitWords } from "./ui"
 
 export function Work() {
   const { t } = useLang()
-  const { open } = useMedia()
-  const items: MediaItem[] = VIDEOS.map((id, i) => ({ kind: "youtube", id, title: `${t.work.item} — ${pad(i + 1)}` }))
 
   return (
     <section id="work" className="relative overflow-hidden bg-ink pb-28 pt-36 text-cream md:pb-36 md:pt-48">
@@ -58,107 +42,35 @@ export function Work() {
           </Reveal>
         </header>
 
-        <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 md:mt-20 md:gap-5 lg:grid-cols-6">
+        {/* the original YouTube embeds, each in a card frame */}
+        <div className="mt-14 grid grid-cols-1 gap-5 md:mt-20 md:grid-cols-2 md:gap-6">
           {VIDEOS.map((id, i) => (
-            <Reveal key={id} delay={(i % 3) * 0.07} className={cn("min-w-0", SPAN[i])}>
-              <button
-                type="button"
-                onClick={() => open(items, i)}
-                data-cursor="play"
-                data-cursor-label={t.work.play}
-                aria-label={`${t.work.play}: ${t.work.item} ${pad(i + 1)}`}
-                className="group relative block h-full w-full overflow-hidden rounded-2xl bg-ink-2 text-start ring-1 ring-cream/10 transition-[box-shadow,transform] duration-500 hover:ring-sun/70 md:rounded-[1.6rem]"
-              >
-                <div className={cn("relative w-full overflow-hidden", i === 0 ? "aspect-video lg:aspect-auto lg:h-full" : "aspect-video")}>
-                  <YtThumb
-                    id={id}
-                    alt=""
-                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.07]"
+            <Reveal key={id} delay={(i % 2) * 0.08} className="min-w-0">
+              <figure className="group overflow-hidden rounded-2xl bg-ink-2 ring-1 ring-cream/10 transition-[box-shadow] duration-500 hover:ring-sun/60 md:rounded-[1.6rem]">
+                <div className="relative aspect-video bg-black">
+                  <iframe
+                    src={`https://www.youtube.com/embed/${id}`}
+                    title={`${t.work.item} ${pad(i + 1)}`}
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/10 to-transparent transition-opacity duration-500 group-hover:opacity-70" />
-
-                  <span
-                    dir="ltr"
-                    className="absolute start-3 top-3 rounded-full bg-ink/70 px-2.5 py-1 font-mono text-[10px] tracking-[0.2em] text-cream/90 ring-1 ring-cream/10 backdrop-blur md:start-4 md:top-4"
-                  >
-                    {pad(i + 1)} / {pad(VIDEOS.length)}
-                  </span>
-
-                  <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 md:p-5">
-                    <span
-                      className={cn(
-                        "font-display uppercase leading-none text-cream",
-                        i === 0 ? "text-3xl md:text-5xl" : "text-2xl md:text-[1.7rem]",
-                      )}
-                    >
-                      {t.work.item} — {pad(i + 1)}
-                    </span>
-                    <span
-                      className={cn(
-                        "grid shrink-0 place-items-center rounded-full bg-sun text-ink shadow-[0_10px_30px_-8px_rgb(246_185_30/0.6)] transition-transform duration-500 group-hover:scale-110",
-                        i === 0 ? "h-14 w-14 md:h-16 md:w-16" : "h-11 w-11 md:h-12 md:w-12",
-                      )}
-                    >
-                      <Play className="ml-[6%] h-[38%] w-[38%] fill-current" />
-                    </span>
-                  </div>
                 </div>
-              </button>
+                <figcaption className="flex items-center justify-between gap-3 px-4 py-3.5 md:px-5">
+                  <span className="font-display text-xl uppercase leading-none text-cream md:text-2xl">
+                    {t.work.item} — {pad(i + 1)}
+                  </span>
+                  <span className="flex items-center gap-2 font-mono text-[11px] text-cream/45" dir="ltr">
+                    {pad(i + 1)} / {pad(VIDEOS.length)}
+                    <SunflowerIcon className="h-4 w-4 text-sun transition-transform duration-700 group-hover:rotate-180" />
+                  </span>
+                </figcaption>
+              </figure>
             </Reveal>
           ))}
         </div>
-
-        <ArtworkStrip />
       </div>
     </section>
-  )
-}
-
-function ArtworkStrip() {
-  const { t, lang } = useLang()
-  const { open } = useMedia()
-  const items: MediaItem[] = ARTWORK.map((a) => ({ kind: "image", src: a.src, alt: a.alt[lang], w: a.w, h: a.h }))
-
-  return (
-    <div className="mt-28 md:mt-36">
-      <SectionLabel className="text-sun">{t.work.thumbs.label}</SectionLabel>
-      <h3 className="mt-5 font-display text-[clamp(2.6rem,7.5vw,6rem)] uppercase leading-display">
-        <SplitWords text={t.work.thumbs.title} />
-      </h3>
-
-      <Reveal className="mt-10 rounded-[1.6rem] bg-[#0d0906] p-2.5 shadow-[0_40px_80px_-40px_rgb(0_0_0/0.9)] ring-1 ring-cream/10 md:mt-14 md:p-3.5">
-        <div aria-hidden="true" className="sprockets h-3 rounded-full" />
-        <div className="my-2.5 grid grid-cols-2 gap-2.5 md:my-3.5 md:gap-3.5 lg:grid-cols-4">
-          {items.map((it, i) =>
-            it.kind === "image" ? (
-              <button
-                key={it.src}
-                type="button"
-                onClick={() => open(items, i)}
-                data-cursor="view"
-                data-cursor-label={t.work.thumbs.open}
-                aria-label={`${t.work.thumbs.open}: ${it.alt}`}
-                className="group relative overflow-hidden rounded-xl ring-1 ring-cream/10 transition-[box-shadow] duration-500 hover:ring-sun/70 md:rounded-2xl"
-              >
-                <img
-                  src={it.src}
-                  alt={it.alt}
-                  loading="lazy"
-                  decoding="async"
-                  className="aspect-video w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
-                />
-                <span
-                  dir="ltr"
-                  className="absolute bottom-2 start-2 rounded-full bg-ink/75 px-2 py-0.5 font-mono text-[10px] tracking-[0.18em] text-cream/85 backdrop-blur"
-                >
-                  {pad(i + 1)}
-                </span>
-              </button>
-            ) : null,
-          )}
-        </div>
-        <div aria-hidden="true" className="sprockets h-3 rounded-full" />
-      </Reveal>
-    </div>
   )
 }

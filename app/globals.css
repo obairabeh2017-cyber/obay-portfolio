@@ -43,6 +43,11 @@
   --ring: var(--sun);
   --radius: 1rem;
 
+  /* Arabic faces: Thmanyah first; Latin text never reaches these (Anton/Geist come first).
+     Until the Thmanyah files are added, the browser falls through to Lalezar / Plex. */
+  --ar-display: "Thmanyah Sans", var(--font-lalezar);
+  --ar-text: "Thmanyah Sans", var(--font-plex-arabic);
+
   /* display line-height: Anton caps are ~0.87em tall, Lalezar needs more room */
   --lh-display: 0.95;
 }
@@ -52,10 +57,10 @@
 }
 
 @theme inline {
-  --font-display: var(--font-anton), var(--font-lalezar), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-geist-sans), var(--font-plex-arabic), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), var(--font-plex-arabic), ui-monospace, SFMono-Regular, monospace;
-  --font-arabic: var(--font-lalezar), var(--font-plex-arabic), sans-serif;
+  --font-display: var(--font-anton), var(--ar-display), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist-sans), var(--ar-text), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), var(--ar-text), ui-monospace, SFMono-Regular, monospace;
+  --font-arabic: var(--ar-display), sans-serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -249,12 +254,6 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .09 0 0 0 0 .07 0 0 0 0 .05 0 0 0 1.1 -.48'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* film-strip sprocket holes */
-.sprockets {
-  background-image: radial-gradient(circle, rgb(244 234 214 / 0.16) 0 2.5px, transparent 3px);
-  background-size: 18px 12px;
-  background-position: center;
-}
 
 /* ===== motion ===== */
 
@@ -354,11 +353,6 @@
   transform-box: fill-box;
   transform-origin: center;
   animation: sf-seeds 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
-}
-
-/* the media cursor replaces the arrow over videos & artwork */
-.has-cursor [data-cursor] {
-  cursor: none;
 }
 
 /* ===== scrollbar ===== */
