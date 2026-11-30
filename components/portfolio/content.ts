@@ -47,7 +47,7 @@ export const copy = {
       portraitAlt: "Illustrated portrait of Obay",
       photoAlt: "Obay",
     },
-    clients: { label: "Clients", title: "WORKED WITH GREAT NAMES", visit: "Visit channel", videos: "videos here" },
+    clients: { label: "Clients", title: "WORKED WITH GREAT NAMES", visit: "Visit channel", edited: "Videos I edited", play: "Play" },
     contact: {
       title: "LET'S MAKE",
       title2: "SOMETHING GREAT",
@@ -103,7 +103,7 @@ export const copy = {
       portraitAlt: "رسمة شخصية لأُبي",
       photoAlt: "أُبي",
     },
-    clients: { label: "عملائي", title: "تشرفت بالعمل مع علامات مميزة", visit: "زيارة القناة", videos: "فيديوهات هنا" },
+    clients: { label: "عملائي", title: "تشرفت بالعمل مع علامات مميزة", visit: "زيارة القناة", edited: "فيديوهات من مونتاجي", play: "تشغيل" },
     contact: {
       title: "لنجعل فكرتك",
       title2: "تستحق المشاهدة",
@@ -136,12 +136,12 @@ export const VIDEOS = [
   { id: "jLtxEB4f_dE", category: "squad", channel: "inspire", title: "تحدي تخمين السعرات الحرارية الجزء الثالث 😋" },
 ] as const satisfies readonly { id: string; category: Category; channel: string; title: string }[]
 
-/* Client logos are white/grey artwork — each sits on the tile colour it reads best on. */
+/* Channels Obay edits for. Names, subscriber and video counts as shown on YouTube (Nov 2026). */
 export const CLIENTS = [
-  { id: "xsma33", name: "xSMA333", handle: "@xSMA333", href: "https://www.youtube.com/@xSMA333", src: "/client-logo-1.png", tile: "crimson", logo: "max-h-[54%] max-w-[74%]" },
-  { id: "reybad", name: "Reybad · ريباد", handle: "@reybad", href: "https://www.youtube.com/@reybad", src: "/reybad-logo.png", tile: "paper", logo: "max-h-[100%] max-w-[92%]" },
-  { id: "mdwnh", name: "Studio MDWNH", handle: "@Mdwn.c", href: "https://www.youtube.com/@Mdwn.c", src: "/client-logo-3.png", tile: "ink", logo: "max-h-[50%] max-w-[76%]" },
-  { id: "inspire", name: "Inspireteam", handle: "@inspireteamsa", href: "https://www.youtube.com/@inspireteamsa", src: "/inspire-logo.png", tile: "maroon", logo: "max-h-[36%] max-w-[78%]" },
+  { id: "inspire", name: "Inspireteam", handle: "@inspireteamsa", href: "https://www.youtube.com/@inspireteamsa", avatar: "/channels/inspireteamsa.jpg", subs: { en: "151K subscribers", ar: "151 ألف مشترك" }, total: { en: "179 videos", ar: "179 فيديو" } },
+  { id: "xsma33", name: "xSMA333", handle: "@xSMA333", href: "https://www.youtube.com/@xSMA333", avatar: "/channels/xsma333.jpg", subs: { en: "3.09M subscribers", ar: "3.09 مليون مشترك" }, total: { en: "248 videos", ar: "248 فيديو" } },
+  { id: "reybad", name: "Reybad - ريباد", handle: "@reybad", href: "https://www.youtube.com/@reybad", avatar: "/channels/reybad.jpg", subs: { en: "1.44M subscribers", ar: "1.44 مليون مشترك" }, total: { en: "578 videos", ar: "578 فيديو" } },
+  { id: "mdwnh", name: "مدونة ستوديو", handle: "@Mdwn.c", href: "https://www.youtube.com/@Mdwn.c", avatar: "/channels/mdwnc.jpg", subs: { en: "37.3K subscribers", ar: "37.3 ألف مشترك" }, total: { en: "101 videos", ar: "101 فيديو" } },
 ] as const
 
 export const SOCIALS = [

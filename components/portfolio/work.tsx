@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils"
 import { CLIENTS, VIDEOS, type Category } from "./content"
 import { useLang } from "./lang"
 import { SeedField } from "./sunflower"
+import { VideoPlayer } from "./video"
 import { EASE, pad, Reveal, SectionLabel, SplitWords } from "./ui"
 
 type Filter = "all" | Category
@@ -104,16 +105,7 @@ export function Work() {
                 transition={{ duration: 0.5, ease: EASE }}
                 className="group min-w-0 overflow-hidden rounded-2xl bg-ink-2 ring-1 ring-cream/10 transition-[box-shadow] duration-500 hover:ring-sun/60 md:rounded-[1.6rem]"
               >
-                <div className="relative aspect-video bg-black">
-                  <iframe
-                    src={`https://www.youtube.com/embed/${v.id}`}
-                    title={v.title}
-                    loading="lazy"
-                    className="absolute inset-0 h-full w-full"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowFullScreen
-                  />
-                </div>
+                <VideoPlayer id={v.id} title={v.title} playLabel={t.clients.play} />
                 <figcaption className="flex items-start justify-between gap-4 px-4 py-4 md:px-5">
                   <div className="min-w-0">
                     <p dir="rtl" className="truncate text-start text-base font-semibold leading-snug text-cream md:text-lg">
