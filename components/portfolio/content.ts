@@ -35,6 +35,8 @@ export const copy = {
       item: "Work",
       channel: "YouTube channel",
       projects: "projects",
+      filters: { all: "All", gaming: "Gaming", squad: "Squad" },
+      watch: "Watch on YouTube",
     },
     about: {
       label: "About",
@@ -45,7 +47,7 @@ export const copy = {
       portraitAlt: "Illustrated portrait of Obay",
       photoAlt: "Obay",
     },
-    clients: { label: "Clients", title: "WORKED WITH GREAT NAMES" },
+    clients: { label: "Clients", title: "WORKED WITH GREAT NAMES", visit: "Visit channel", videos: "videos here" },
     contact: {
       title: "LET'S MAKE",
       title2: "SOMETHING GREAT",
@@ -89,6 +91,8 @@ export const copy = {
       item: "عمل",
       channel: "قناتي على يوتيوب",
       projects: "مشاريع",
+      filters: { all: "الكل", gaming: "جيمنج", squad: "سكواد" },
+      watch: "شاهد على يوتيوب",
     },
     about: {
       label: "من أنا",
@@ -99,7 +103,7 @@ export const copy = {
       portraitAlt: "رسمة شخصية لأُبي",
       photoAlt: "أُبي",
     },
-    clients: { label: "عملائي", title: "تشرفت بالعمل مع علامات مميزة" },
+    clients: { label: "عملائي", title: "تشرفت بالعمل مع علامات مميزة", visit: "زيارة القناة", videos: "فيديوهات هنا" },
     contact: {
       title: "لنجعل فكرتك",
       title2: "تستحق المشاهدة",
@@ -118,23 +122,26 @@ export type Copy = (typeof copy)[Lang]
 
 /* ---------------- data ---------------- */
 
+export type Category = "gaming" | "squad"
+
+/* titles and channels as published on YouTube */
 export const VIDEOS = [
-  "1Fj3xgRB6Ns",
-  "7KpejS6hJts",
-  "3WdJP2RCkTE",
-  "sTXAaMNVxgs",
-  "K46iSyGqF30",
-  "0NP4aEzKxhU",
-  "EiiYnmJUdrk",
-  "jLtxEB4f_dE",
-] as const
+  { id: "1Fj3xgRB6Ns", category: "squad", channel: "inspire", title: "تحدي تخمين السعرات ضد فالكونز! (نهاية غير متوقعة 😱)" },
+  { id: "7KpejS6hJts", category: "squad", channel: "inspire", title: "مين أقوى شخص في انسباير؟ النهائي 🔥" },
+  { id: "K46iSyGqF30", category: "gaming", channel: "xsma33", title: "افضل دو الجزء الثالث | الثنائي الاذكى 🤓⚔️" },
+  { id: "0NP4aEzKxhU", category: "gaming", channel: "xsma33", title: "فورتنايت الكوابيس! 🔥" },
+  { id: "3WdJP2RCkTE", category: "squad", channel: "inspire", title: "أفضل ثنائي في انسباير الجزء الثاني 🔥" },
+  { id: "EiiYnmJUdrk", category: "gaming", channel: "xsma33", title: "الاستحواذ الجزء الثالث 🃏" },
+  { id: "sTXAaMNVxgs", category: "squad", channel: "inspire", title: "أقوى تحدي سين جيم بين معضلين 🔥 (الجزء الثاني)" },
+  { id: "jLtxEB4f_dE", category: "squad", channel: "inspire", title: "تحدي تخمين السعرات الحرارية الجزء الثالث 😋" },
+] as const satisfies readonly { id: string; category: Category; channel: string; title: string }[]
 
 /* Client logos are white/grey artwork — each sits on the tile colour it reads best on. */
 export const CLIENTS = [
-  { id: "xsma33", href: "https://www.youtube.com/@xSMA333", src: "/client-logo-1.png", alt: "XSMA33", tile: "crimson", logo: "max-h-[54%] max-w-[74%]" },
-  { id: "reybad", href: "https://www.youtube.com/@reybad", src: "/reybad-logo.png", alt: "Reybad Gaming", tile: "paper", logo: "max-h-[100%] max-w-[92%]" },
-  { id: "mdwnh", href: "https://www.youtube.com/@Mdwn.c", src: "/client-logo-3.png", alt: "Studio MDWNH", tile: "ink", logo: "max-h-[50%] max-w-[76%]" },
-  { id: "inspire", href: "https://www.youtube.com/@inspireteamsa", src: "/inspire-logo.png", alt: "Inspire", tile: "maroon", logo: "max-h-[36%] max-w-[78%]" },
+  { id: "xsma33", name: "xSMA333", handle: "@xSMA333", href: "https://www.youtube.com/@xSMA333", src: "/client-logo-1.png", tile: "crimson", logo: "max-h-[54%] max-w-[74%]" },
+  { id: "reybad", name: "Reybad · ريباد", handle: "@reybad", href: "https://www.youtube.com/@reybad", src: "/reybad-logo.png", tile: "paper", logo: "max-h-[100%] max-w-[92%]" },
+  { id: "mdwnh", name: "Studio MDWNH", handle: "@Mdwn.c", href: "https://www.youtube.com/@Mdwn.c", src: "/client-logo-3.png", tile: "ink", logo: "max-h-[50%] max-w-[76%]" },
+  { id: "inspire", name: "Inspireteam", handle: "@inspireteamsa", href: "https://www.youtube.com/@inspireteamsa", src: "/inspire-logo.png", tile: "maroon", logo: "max-h-[36%] max-w-[78%]" },
 ] as const
 
 export const SOCIALS = [

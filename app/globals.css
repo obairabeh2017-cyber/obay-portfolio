@@ -15,21 +15,21 @@
   font-family: "Thmanyah Display";
   src: url("/fonts/thmanyah/thmanyah_serif_display_Black.otf") format("opentype");
   font-weight: 400;
-  font-display: swap;
+  font-display: block;
   unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
 }
 @font-face {
   font-family: "Thmanyah Display";
   src: url("/fonts/thmanyah/thmanyah_serif_display_Bold.otf") format("opentype");
   font-weight: 600 800;
-  font-display: swap;
+  font-display: block;
   unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
 }
 @font-face {
   font-family: "Thmanyah Display";
   src: url("/fonts/thmanyah/thmanyah_serif_display_Black.otf") format("opentype");
   font-weight: 900;
-  font-display: swap;
+  font-display: block;
   unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
 }
 
@@ -152,6 +152,12 @@
     outline: 2px solid var(--sun);
     outline-offset: 3px;
   }
+}
+
+/* Monospace faces space every glyph to the same width, which pulls Arabic letters apart:
+   in Arabic, the small "mono" labels use the Arabic sans (numbers keep their own utilities). */
+[dir="rtl"] .font-mono {
+  font-family: var(--font-plex-arabic), var(--font-geist-mono), ui-monospace, monospace;
 }
 
 /* Arabic script must never be letter-spaced: it breaks the joins. */

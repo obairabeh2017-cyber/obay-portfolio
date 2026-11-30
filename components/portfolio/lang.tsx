@@ -42,6 +42,7 @@ export function LangProvider({ children }: { children: ReactNode }) {
       return
     }
     busy.current = true
+    if (next === "ar") document.fonts?.load('400 1em "Thmanyah Display"', "أبي").catch(() => {})
     setWipe(next)
     // swap the copy while the screen is covered, then reveal
     window.setTimeout(() => setLang(next), 560)

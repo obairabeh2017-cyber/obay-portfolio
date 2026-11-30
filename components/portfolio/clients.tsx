@@ -1,10 +1,11 @@
 "use client"
 
+import { ArrowUpRight, Youtube } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { CLIENTS } from "./content"
+import { CLIENTS, VIDEOS } from "./content"
 import { useLang } from "./lang"
-import { SeedField, SunflowerIcon } from "./sunflower"
-import { pad, Reveal, SectionLabel, SplitWords } from "./ui"
+import { SeedField } from "./sunflower"
+import { Reveal, SectionLabel, SplitWords } from "./ui"
 
 const TILE: Record<(typeof CLIENTS)[number]["tile"], string> = {
   crimson: "bg-crimson text-cream ring-cream/10",
@@ -30,41 +31,61 @@ export function Clients() {
           </h2>
         </div>
 
-        <div className="mt-14 grid grid-cols-2 gap-3 md:mt-20 md:gap-4 lg:grid-cols-4">
-          {CLIENTS.map((c, i) => (
-            <Reveal key={c.id} delay={i * 0.08}>
-              <a
-                href={c.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${c.alt} — YouTube`}
-                className={cn(
-                  "group relative grid aspect-[5/4] place-items-center focus-visible:outline-sun overflow-hidden rounded-[1.6rem] ring-1 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-2",
-                  TILE[c.tile],
-                )}
-              >
-                <img
-                  src={c.src}
-                  alt={c.alt}
-                  loading="lazy"
-                  decoding="async"
-                  className={cn(
-                    "object-contain transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.07]",
-                    c.logo,
-                  )}
-                />
-                <span dir="ltr" className="absolute start-4 top-4 font-mono text-[10px] tracking-[0.2em] opacity-55">
-                  {pad(i + 1)}
-                </span>
-                <SunflowerIcon
-                  className={cn(
-                    "absolute bottom-4 end-4 h-5 w-5 opacity-80 transition-transform duration-700 group-hover:rotate-180",
-                    c.tile === "paper" ? "text-petal" : "text-sun",
-                  )}
-                />
-              </a>
-            </Reveal>
-          ))}
+        <div className="mt-14 grid gap-4 sm:grid-cols-2 md:mt-20 lg:grid-cols-4">
+          {CLIENTS.map((c, i) => {
+            const count = VIDEOS.filter((v) => v.channel === c.id).length
+            return (
+              <Reveal key={c.id} delay={i * 0.08}>
+                <a
+                  href={c.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex h-full flex-col overflow-hidden rounded-[1.6rem] bg-ink-2 ring-1 ring-cream/10 transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-2 hover:ring-sun/60 focus-visible:outline-sun"
+                >
+                  {/* logo on the colour it was drawn for */}
+                  <div className={cn("relative grid aspect-[16/7] place-items-center overflow-hidden sm:aspect-[16/10]", TILE[c.tile])}>
+                    <img
+                      src={c.src}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      className={cn(
+                        "object-contain transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.07]",
+                        c.logo,
+                      )}
+                    />
+                    <span className="absolute end-3 top-3 flex items-center gap-1.5 rounded-full bg-[#ff0033] px-2.5 py-1 text-[11px] font-semibold text-white shadow-[0_6px_16px_-6px_rgb(255_0_51/0.7)]">
+                      <Youtube className="h-3.5 w-3.5" />
+                      YouTube
+                    </span>
+                  </div>
+
+                  {/* channel details */}
+                  <div className="flex flex-1 flex-col gap-4 p-5">
+                    <div className="min-w-0">
+                      <p className="truncate font-display text-2xl uppercase leading-tight text-cream">{c.name}</p>
+                      <p dir="ltr" className="mt-1 text-start text-sm text-cream/50 rtl:text-end">
+                        {c.handle}
+                      </p>
+                    </div>
+                    <div className="mt-auto flex items-center justify-between gap-3">
+                      <span className="text-xs text-cream/45">
+                        {count > 0 ? (
+                          <>
+                            <span className="font-semibold tabular-nums text-sun">{count}</span> {t.clients.videos}
+                          </>
+                        ) : null}
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-cream/10 py-2 pe-2.5 ps-4 text-sm font-semibold text-cream transition-colors duration-300 group-hover:bg-sun group-hover:text-ink">
+                        {t.clients.visit}
+                        <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:rotate-45 rtl:-scale-x-100 rtl:group-hover:-rotate-45" />
+                      </span>
+                    </div>
+                  </div>
+                </a>
+              </Reveal>
+            )
+          })}
         </div>
       </div>
     </section>

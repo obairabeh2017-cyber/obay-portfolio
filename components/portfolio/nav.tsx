@@ -38,7 +38,7 @@ function LangSwitch({ className }: { className?: string }) {
               transition={{ type: "spring", stiffness: 420, damping: 32 }}
             />
           )}
-          <span className={cn("relative", l === "ar" && "font-arabic text-[15px] leading-none")}>{l === "en" ? "EN" : "عربي"}</span>
+          <span className={cn("relative", l === "ar" && "text-[13px] leading-none")}>{l === "en" ? "EN" : "عربي"}</span>
         </span>
       ))}
     </button>

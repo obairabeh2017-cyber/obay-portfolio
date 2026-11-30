@@ -5,7 +5,7 @@ import { AnimatePresence, motion, useScroll, useTransform } from "motion/react"
 import { ArrowDown, ArrowRight, Instagram, Pointer } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { ObayCharacter, SpeechBubble } from "./character"
-import type { Mood } from "./content"
+import { copy, type Mood } from "./content"
 import { useLang } from "./lang"
 import { RotatingBadge, SeedField, Sunflower } from "./sunflower"
 import { EASE, Magnetic, Timecode, Waveform } from "./ui"
@@ -187,7 +187,7 @@ export function Hero() {
             transition={{ delay: 0.7, type: "spring", stiffness: 120, damping: 16 }}
             className="hidden wide:block"
           >
-            <RotatingBadge text={t.hero.badge} rtl={isRtl} className="w-32 text-ink xl:w-36" />
+            <RotatingBadge text={copy.en.hero.badge} className="w-32 text-ink xl:w-36" />
           </motion.div>
         </div>
 
