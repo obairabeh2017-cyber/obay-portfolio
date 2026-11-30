@@ -8,6 +8,31 @@
    cream paper · seed-brown ink · petal gold · crimson accents
    ============================================================ */
 
+/* Thmanyah Serif Display (files under public/fonts/thmanyah, kept out of git: the license forbids
+   redistributing them). Display classes run at weight 400 (Anton's only weight), so 400 maps to the
+   Black cut; 700 and 900 are there for anything that asks for them explicitly. Arabic glyphs only. */
+@font-face {
+  font-family: "Thmanyah Display";
+  src: url("/fonts/thmanyah/thmanyah_serif_display_Black.otf") format("opentype");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
+}
+@font-face {
+  font-family: "Thmanyah Display";
+  src: url("/fonts/thmanyah/thmanyah_serif_display_Bold.otf") format("opentype");
+  font-weight: 600 800;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
+}
+@font-face {
+  font-family: "Thmanyah Display";
+  src: url("/fonts/thmanyah/thmanyah_serif_display_Black.otf") format("opentype");
+  font-weight: 900;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
+}
+
 :root {
   --cream: #f4ead6;
   --paper: #fbf6ec;
@@ -44,16 +69,16 @@
   --radius: 1rem;
 
   /* Arabic faces: Thmanyah first; Latin text never reaches these (Anton/Geist come first).
-     Until the Thmanyah files are added, the browser falls through to Lalezar / Plex. */
-  --ar-display: "Thmanyah Sans", var(--font-lalezar);
-  --ar-text: "Thmanyah Sans", var(--font-plex-arabic);
+     Headlines use Thmanyah Serif Display; if its files are missing the browser falls back to Lalezar. */
+  --ar-display: "Thmanyah Display", var(--font-lalezar);
+  --ar-text: var(--font-plex-arabic);
 
   /* display line-height: Anton caps are ~0.87em tall, Lalezar needs more room */
   --lh-display: 0.95;
 }
 
 [dir="rtl"] {
-  --lh-display: 1.14;
+  --lh-display: 1.22;
 }
 
 @theme inline {
@@ -169,7 +194,7 @@
 /* Lalezar's alef + hamza + damma climbs ~1em above the baseline and the dots
    drop ~.45em below it, so Arabic gets a roomier line box */
 [dir="rtl"] .hero-name {
-  line-height: 1.6;
+  line-height: 1.45;
 }
 @media (width >= 64rem) and (min-aspect-ratio: 5/4) {
   [dir="rtl"] .hero {

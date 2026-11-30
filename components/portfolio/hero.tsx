@@ -27,7 +27,7 @@ function HeroName({ outline = false, sticker = false }: { outline?: boolean; sti
       )}
     >
       {parts.map((ch, i) => (
-        <span key={`${ch}-${i}`} className="-my-[0.18em] inline-block overflow-hidden py-[0.18em] align-top">
+        <span key={`${ch}-${i}`} className="-my-[0.18em] inline-block overflow-hidden py-[0.18em] align-top rtl:-my-[0.32em] rtl:py-[0.5em]">
           <motion.span
             className="inline-block"
             initial={{ y: "115%" }}
