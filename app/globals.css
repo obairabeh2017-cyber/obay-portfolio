@@ -33,6 +33,37 @@
   unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
 }
 
+/* All other Arabic text (menus, buttons, labels, paragraphs) uses the same Thmanyah family,
+   at its real weights, so the Arabic version reads as one typeface. */
+@font-face {
+  font-family: "Thmanyah Text";
+  src: url("/fonts/thmanyah/thmanyah_serif_display_Light.otf") format("opentype");
+  font-weight: 300;
+  font-display: block;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
+}
+@font-face {
+  font-family: "Thmanyah Text";
+  src: url("/fonts/thmanyah/thmanyah_serif_display_Regular.otf") format("opentype");
+  font-weight: 400 500;
+  font-display: block;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
+}
+@font-face {
+  font-family: "Thmanyah Text";
+  src: url("/fonts/thmanyah/thmanyah_serif_display_Bold.otf") format("opentype");
+  font-weight: 600 800;
+  font-display: block;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
+}
+@font-face {
+  font-family: "Thmanyah Text";
+  src: url("/fonts/thmanyah/thmanyah_serif_display_Black.otf") format("opentype");
+  font-weight: 900;
+  font-display: block;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
+}
+
 :root {
   --cream: #f4ead6;
   --paper: #fbf6ec;
@@ -71,7 +102,7 @@
   /* Arabic faces: Thmanyah first; Latin text never reaches these (Anton/Geist come first).
      Headlines use Thmanyah Serif Display; if its files are missing the browser falls back to Lalezar. */
   --ar-display: "Thmanyah Display", var(--font-lalezar);
-  --ar-text: var(--font-plex-arabic);
+  --ar-text: "Thmanyah Text", var(--font-plex-arabic);
 
   /* display line-height: Anton caps are ~0.87em tall, Lalezar needs more room */
   --lh-display: 0.95;
@@ -157,7 +188,7 @@
 /* Monospace faces space every glyph to the same width, which pulls Arabic letters apart:
    in Arabic, the small "mono" labels use the Arabic sans (numbers keep their own utilities). */
 [dir="rtl"] .font-mono {
-  font-family: var(--font-plex-arabic), var(--font-geist-mono), ui-monospace, monospace;
+  font-family: "Thmanyah Text", var(--font-plex-arabic), var(--font-geist-mono), ui-monospace, monospace;
 }
 
 /* Arabic script must never be letter-spaced: it breaks the joins. */
