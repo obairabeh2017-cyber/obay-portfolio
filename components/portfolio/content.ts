@@ -131,10 +131,10 @@ export const VIDEOS = [
 
 /* Client logos are white/grey artwork — each sits on the tile colour it reads best on. */
 export const CLIENTS = [
-  { id: "xsma33", src: "/client-logo-1.png", alt: "XSMA33", tile: "crimson", logo: "max-h-[54%] max-w-[74%]" },
-  { id: "reybad", src: "/reybad-logo.png", alt: "Reybad Gaming", tile: "paper", logo: "max-h-[100%] max-w-[92%]" },
-  { id: "mdwnh", src: "/client-logo-3.png", alt: "Studio MDWNH", tile: "ink", logo: "max-h-[50%] max-w-[76%]" },
-  { id: "inspire", src: "/inspire-logo.png", alt: "Inspire", tile: "maroon", logo: "max-h-[36%] max-w-[78%]" },
+  { id: "xsma33", href: "https://www.youtube.com/@xSMA333", src: "/client-logo-1.png", alt: "XSMA33", tile: "crimson", logo: "max-h-[54%] max-w-[74%]" },
+  { id: "reybad", href: "https://www.youtube.com/@reybad", src: "/reybad-logo.png", alt: "Reybad Gaming", tile: "paper", logo: "max-h-[100%] max-w-[92%]" },
+  { id: "mdwnh", href: "https://www.youtube.com/@Mdwn.c", src: "/client-logo-3.png", alt: "Studio MDWNH", tile: "ink", logo: "max-h-[50%] max-w-[76%]" },
+  { id: "inspire", href: "https://www.youtube.com/@inspireteamsa", src: "/inspire-logo.png", alt: "Inspire", tile: "maroon", logo: "max-h-[36%] max-w-[78%]" },
 ] as const
 
 export const SOCIALS = [

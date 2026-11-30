@@ -33,9 +33,13 @@ export function Clients() {
         <div className="mt-14 grid grid-cols-2 gap-3 md:mt-20 md:gap-4 lg:grid-cols-4">
           {CLIENTS.map((c, i) => (
             <Reveal key={c.id} delay={i * 0.08}>
-              <div
+              <a
+                href={c.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${c.alt} — YouTube`}
                 className={cn(
-                  "group relative grid aspect-[5/4] place-items-center overflow-hidden rounded-[1.6rem] ring-1 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-2",
+                  "group relative grid aspect-[5/4] place-items-center focus-visible:outline-sun overflow-hidden rounded-[1.6rem] ring-1 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-2",
                   TILE[c.tile],
                 )}
               >
@@ -58,7 +62,7 @@ export function Clients() {
                     c.tile === "paper" ? "text-petal" : "text-sun",
                   )}
                 />
-              </div>
+              </a>
             </Reveal>
           ))}
         </div>
