@@ -1,25 +1,34 @@
 "use client"
 
-import { useRef, useState } from "react"
-import { motion, useInView, useScroll, useTransform } from "motion/react"
-import { ArrowUpRight, Play } from "lucide-react"
+import { useEffect, useRef, useState } from "react"
+import { motion, useInView, useReducedMotion, useScroll, useTransform } from "motion/react"
+import { ArrowUpRight } from "lucide-react"
 import { ObayCharacter, SpeechBubble } from "./character"
 import { SOCIALS, type Mood } from "./content"
 import { useLang } from "./lang"
 import { SocialIcon } from "./social-icon"
 import { Sunflower } from "./sunflower"
-import { Reveal, SectionLabel, SplitWords, Timecode, useTyped } from "./ui"
+import { Reveal, SectionLabel, SplitWords } from "./ui"
 
-/* A live screen fitted onto the monitor Obay drew (measured from the drawing). */
-function MonitorScreen({ text }: { text: string }) {
+/* Obay's own video playing on the monitor he drew (position measured from the drawing).
+   It plays only while on screen; with reduced motion it shows a still frame. */
+function MonitorScreen() {
   const ref = useRef<HTMLDivElement>(null)
+  const video = useRef<HTMLVideoElement>(null)
   const inView = useInView(ref, { margin: "0px 0px -10% 0px" })
-  const typed = useTyped(text, inView)
+  const reduce = useReducedMotion()
+
+  useEffect(() => {
+    const v = video.current
+    if (!v) return
+    if (inView && !reduce) v.play().catch(() => {})
+    else v.pause()
+  }, [inView, reduce])
 
   return (
     <div
       ref={ref}
-      className="absolute overflow-hidden rounded-[2px] bg-[#130e0b] shadow-[inset_0_0_18px_rgb(0_0_0/0.8)]"
+      className="absolute overflow-hidden rounded-[2px] bg-black shadow-[inset_0_0_18px_rgb(0_0_0/0.8)]"
       style={{
         left: "44.67%",
         top: "39.52%",
@@ -28,27 +37,20 @@ function MonitorScreen({ text }: { text: string }) {
         transform: "translate(-50%, -50%) skewX(2deg) rotate(-0.6deg)",
       }}
     >
-      <div className="absolute inset-0 bg-[radial-gradient(70%_80%_at_50%_45%,rgb(246_185_30/0.28),transparent_75%)]" />
-      <div className="absolute inset-0 bg-[repeating-linear-gradient(0deg,rgb(255_255_255/0.05)_0_1px,transparent_1px_3px)]" />
-      <div className="absolute start-[5%] top-[7%] flex items-center gap-[0.35em] font-mono text-[0.62cqw] text-cream/70" dir="ltr">
-        <span className="rec-dot h-[0.65em] w-[0.65em] rounded-full bg-crimson" />
-        REC
-      </div>
-      <div className="absolute end-[5%] top-[7%] font-mono text-[0.62cqw] text-cream/50">
-        <Timecode />
-      </div>
-      <div className="relative flex h-full flex-col items-center justify-center gap-[0.55cqw]">
-        <span className="grid aspect-square w-[17%] place-items-center rounded-full bg-sun text-ink shadow-[0_0_24px_rgb(246_185_30/0.55)]">
-          <Play className="ml-[6%] h-[42%] w-[42%] fill-current" />
-        </span>
-        <span className="whitespace-nowrap font-display text-[1.55cqw] uppercase leading-none text-sun">
-          {typed}
-          <span className="caret">_</span>
-        </span>
-      </div>
-      <div className="absolute inset-x-[6%] bottom-[10%] h-[3px] overflow-hidden rounded-full bg-cream/15">
-        <div className="h-full w-[42%] rounded-full bg-sun" />
-      </div>
+      <video
+        ref={video}
+        src="/videos/setup-screen.mp4"
+        poster="/videos/setup-screen-poster.jpg"
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        aria-hidden="true"
+        className="absolute inset-0 h-full w-full object-cover"
+      />
+      {/* a touch of glass so it sits in the drawing */}
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgb(255_255_255/0.10),transparent_40%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[repeating-linear-gradient(0deg,rgb(255_255_255/0.035)_0_1px,transparent_1px_3px)]" />
     </div>
   )
 }
@@ -99,7 +101,7 @@ export function Contact() {
                 decoding="async"
                 className="absolute inset-0 h-full w-full object-cover"
               />
-              <MonitorScreen text={t.contact.screen} />
+              <MonitorScreen />
             </div>
 
             <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_10%,transparent_55%,rgb(23_17_12/0.35))]" />
