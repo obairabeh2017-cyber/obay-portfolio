@@ -16,21 +16,21 @@
   src: url("/fonts/thmanyah/thmanyah_serif_display_Black.otf") format("opentype");
   font-weight: 400;
   font-display: block;
-  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+0020, U+00A0;
 }
 @font-face {
   font-family: "Thmanyah Display";
   src: url("/fonts/thmanyah/thmanyah_serif_display_Bold.otf") format("opentype");
   font-weight: 600 800;
   font-display: block;
-  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+0020, U+00A0;
 }
 @font-face {
   font-family: "Thmanyah Display";
   src: url("/fonts/thmanyah/thmanyah_serif_display_Black.otf") format("opentype");
   font-weight: 900;
   font-display: block;
-  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+0020, U+00A0;
 }
 
 /* All other Arabic text (menus, buttons, labels, paragraphs) uses the same Thmanyah family,
@@ -40,28 +40,28 @@
   src: url("/fonts/thmanyah/thmanyah_serif_display_Light.otf") format("opentype");
   font-weight: 300;
   font-display: block;
-  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+0020, U+00A0;
 }
 @font-face {
   font-family: "Thmanyah Text";
   src: url("/fonts/thmanyah/thmanyah_serif_display_Regular.otf") format("opentype");
   font-weight: 400 500;
   font-display: block;
-  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+0020, U+00A0;
 }
 @font-face {
   font-family: "Thmanyah Text";
   src: url("/fonts/thmanyah/thmanyah_serif_display_Bold.otf") format("opentype");
   font-weight: 600 800;
   font-display: block;
-  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+0020, U+00A0;
 }
 @font-face {
   font-family: "Thmanyah Text";
   src: url("/fonts/thmanyah/thmanyah_serif_display_Black.otf") format("opentype");
   font-weight: 900;
   font-display: block;
-  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F, U+0020, U+00A0;
 }
 
 :root {
@@ -188,7 +188,9 @@
 /* Monospace faces space every glyph to the same width, which pulls Arabic letters apart:
    in Arabic, the small "mono" labels use the Arabic sans (numbers keep their own utilities). */
 [dir="rtl"] .font-mono {
-  font-family: "Thmanyah Text", var(--font-plex-arabic), var(--font-geist-mono), ui-monospace, monospace;
+  /* Arabic labels: Thmanyah, with Geist Mono only for digits and Latin.
+     (Geist Mono's variable carries system mono fallbacks that would grab Arabic first.) */
+  font-family: "Thmanyah Text", var(--font-geist-mono);
 }
 
 /* Arabic script must never be letter-spaced: it breaks the joins. */
