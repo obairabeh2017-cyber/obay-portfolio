@@ -79,7 +79,7 @@ export function Clients() {
         </div>
 
         {/* the numbers behind the names */}
-        <Reveal className="mx-auto mt-12 grid max-w-3xl grid-cols-3 divide-x divide-cream/10 rounded-[1.4rem] bg-cream/[0.04] py-5 ring-1 ring-cream/10 rtl:divide-x-reverse md:mt-14 md:py-6">
+        <Reveal className="mx-auto mt-12 grid max-w-xl grid-cols-2 divide-x divide-cream/10 rounded-[1.4rem] bg-cream/[0.04] py-5 ring-1 ring-cream/10 rtl:divide-x-reverse md:mt-14 md:py-6">
           {[
             { node: <CountUp to={CLIENTS.length} />, label: t.clients.stats.channels },
             {
@@ -91,7 +91,6 @@ export function Clients() {
               ),
               label: t.clients.stats.subs,
             },
-            { node: <CountUp to={VIDEOS.length} />, label: t.clients.stats.videos },
           ].map((s, i) => (
             <div key={i} className="flex flex-col items-center gap-1 px-2 text-center">
               <span dir="ltr" className="font-display text-4xl leading-none text-sun md:text-6xl">
@@ -112,7 +111,7 @@ export function Clients() {
                   <ChannelHeader c={c} />
                   <div className="mt-6 border-t border-cream/10 pt-5">
                     <p className="text-base font-bold text-cream">
-                      {t.clients.edited} <span className="font-normal text-cream/45">· {vids.length}</span>
+                      {t.clients.edited}
                     </p>
                     <div className="-mx-5 mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-x-4 sm:gap-y-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3 xl:grid-cols-5">
                       {vids.map((v) => (

@@ -66,6 +66,18 @@ export default function RootLayout({
       dir="ltr"
       className={`${anton.variable} ${plexArabic.variable} ${lalezar.variable} ${GeistSans.variable} ${GeistMono.variable} antialiased`}
     >
+      <head>
+        {["Black", "Bold", "Regular"].map((w) => (
+          <link
+            key={w}
+            rel="preload"
+            href={`/fonts/thmanyah/thmanyah_serif_display_${w}.otf`}
+            as="font"
+            type="font/otf"
+            crossOrigin="anonymous"
+          />
+        ))}
+      </head>
       <body className="font-sans">{children}</body>
     </html>
   )

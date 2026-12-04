@@ -47,7 +47,7 @@ export const copy = {
       portraitAlt: "Illustrated portrait of Obay",
       photoAlt: "Obay",
     },
-    clients: { label: "Clients", title: "WORKED WITH GREAT NAMES", visit: "Visit channel", edited: "Videos I edited", play: "Play", stats: { channels: "channels", subs: "combined subscribers", videos: "videos edited here" } },
+    clients: { label: "Clients", title: "WORKED WITH GREAT NAMES", visit: "Visit channel", edited: "Videos I edited", play: "Play", stats: { channels: "channels", subs: "combined subscribers" } },
     contact: {
       title: "LET'S MAKE",
       title2: "SOMETHING GREAT",
@@ -103,7 +103,7 @@ export const copy = {
       portraitAlt: "رسمة شخصية لأُبي",
       photoAlt: "أُبي",
     },
-    clients: { label: "عملائي", title: "تشرفت بالعمل مع علامات مميزة", visit: "زيارة القناة", edited: "فيديوهات من مونتاجي", play: "تشغيل", stats: { channels: "قنوات", subs: "مشترك مجتمعين", videos: "فيديوهات من مونتاجي هنا" } },
+    clients: { label: "عملائي", title: "تشرفت بالعمل مع علامات مميزة", visit: "زيارة القناة", edited: "فيديوهات من مونتاجي", play: "تشغيل", stats: { channels: "قنوات", subs: "مشترك مجتمعين" } },
     contact: {
       title: "لنجعل فكرتك",
       title2: "تستحق المشاهدة",
@@ -126,6 +126,10 @@ export type Category = "gaming" | "squad"
 
 /* titles and channels as published on YouTube */
 export const VIDEOS = [
+  { id: "XJf-mN7Lf4I", category: "squad", channel: "inspire", title: "طاولة كذب المعضلين 💪" },
+  { id: "5d3k-6SRWWk", category: "squad", channel: "inspire", title: "تحدي تجربة أكبر عدد من الوظائف! 👨‍🔧" },
+  { id: "SalfhOYsJH8", category: "squad", channel: "inspire", title: "عيادة انسباير لمعالجة النفسية 🥼" },
+  { id: "CdiAA_JsQMk", category: "squad", channel: "inspire", title: "تحدي الأكلات من حول العالم 🌎" },
   { id: "1Fj3xgRB6Ns", category: "squad", channel: "inspire", title: "تحدي تخمين السعرات ضد فالكونز! (نهاية غير متوقعة 😱)" },
   { id: "7KpejS6hJts", category: "squad", channel: "inspire", title: "مين أقوى شخص في انسباير؟ النهائي 🔥" },
   { id: "K46iSyGqF30", category: "gaming", channel: "xsma33", title: "افضل دو الجزء الثالث | الثنائي الاذكى 🤓⚔️" },

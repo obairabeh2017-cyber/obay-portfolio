@@ -9,7 +9,7 @@ import { useLang } from "./lang"
 import { Scribble } from "./extras"
 import { SeedField } from "./sunflower"
 import { VideoPlayer } from "./video"
-import { CountUp, EASE, pad, Reveal, SectionLabel, SplitWords } from "./ui"
+import { EASE, pad, Reveal, SectionLabel, SplitWords } from "./ui"
 
 type Filter = "all" | Category
 const FILTERS: Filter[] = ["all", "gaming", "squad"]
@@ -37,10 +37,6 @@ export function Work() {
             <Scribble className="mt-2" />
           </div>
           <Reveal className="flex items-center gap-4 pb-2 sm:gap-6" delay={0.2}>
-            <p className="flex items-baseline gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-cream/50 rtl:text-sm">
-              <span className="font-display text-6xl leading-none tracking-normal text-sun"><CountUp to={VIDEOS.length} /></span>
-              {t.work.projects}
-            </p>
             <a
               href="https://www.youtube.com/@OB4Y"
               target="_blank"
@@ -58,7 +54,6 @@ export function Work() {
         <Reveal className="mt-12 md:mt-16">
           <div role="tablist" aria-label={t.work.label} className="inline-flex flex-wrap gap-1.5 rounded-full bg-cream/[0.06] p-1.5 ring-1 ring-cream/10">
             {FILTERS.map((f) => {
-              const count = f === "all" ? VIDEOS.length : VIDEOS.filter((v) => v.category === f).length
               const active = filter === f
               return (
                 <button
@@ -80,14 +75,6 @@ export function Work() {
                     />
                   )}
                   <span className="relative">{t.work.filters[f]}</span>
-                  <span
-                    className={cn(
-                      "relative grid h-5 min-w-5 place-items-center rounded-full px-1.5 text-[11px] tabular-nums",
-                      active ? "bg-ink/15" : "bg-cream/10",
-                    )}
-                  >
-                    {count}
-                  </span>
                 </button>
               )
             })}
