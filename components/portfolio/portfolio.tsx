@@ -5,6 +5,7 @@ import { About } from "./about"
 import { StickerFilter } from "./character"
 import { Clients } from "./clients"
 import { Contact } from "./contact"
+import { BackToTop } from "./extras"
 import { Footer } from "./footer"
 import { Hero } from "./hero"
 import { LangProvider } from "./lang"
@@ -28,6 +29,7 @@ export default function Portfolio() {
               <Contact />
             </main>
             <Footer />
+            <BackToTop />
           </div>
       </LangProvider>
     </MotionConfig>

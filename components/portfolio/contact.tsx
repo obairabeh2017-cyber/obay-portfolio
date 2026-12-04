@@ -7,6 +7,7 @@ import { ObayCharacter, SpeechBubble } from "./character"
 import { SOCIALS, type Mood } from "./content"
 import { useLang } from "./lang"
 import { SocialIcon } from "./social-icon"
+import { Scribble } from "./extras"
 import { Sunflower } from "./sunflower"
 import { Reveal, SectionLabel, SplitWords } from "./ui"
 
@@ -67,11 +68,12 @@ export function Contact() {
     <section id="contact" ref={ref} className="relative overflow-hidden bg-cream pb-28 pt-28 md:pb-36 md:pt-40">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
         <div className="flex flex-col items-center text-center">
-          <SectionLabel className="text-petal">{t.contact.cta}</SectionLabel>
+          <SectionLabel className="text-petal" scene={4}>{t.contact.cta}</SectionLabel>
           <h2 className="mt-6 font-display text-[clamp(3.1rem,11vw,9.8rem)] uppercase leading-display">
             <SplitWords text={t.contact.title} className="block" />
             <SplitWords text={t.contact.title2} className="block text-crimson" delay={0.15} />
           </h2>
+          <Scribble className="mx-auto mt-3" />
           <Reveal delay={0.15}>
             <p className="mx-auto mt-7 max-w-xl text-lg text-ink/70 md:text-xl">{t.contact.desc}</p>
           </Reveal>
@@ -102,6 +104,11 @@ export function Contact() {
                 className="absolute inset-0 h-full w-full object-cover"
               />
               <MonitorScreen />
+              <div
+                aria-hidden="true"
+                className="monitor-glow pointer-events-none absolute h-[46%] w-[34%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(246_200_60/0.38),transparent)] mix-blend-screen"
+                style={{ left: "44.67%", top: "46%" }}
+              />
             </div>
 
             <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_10%,transparent_55%,rgb(23_17_12/0.35))]" />

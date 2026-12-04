@@ -11,6 +11,7 @@ import {
 } from "react"
 import { motion, useInView, useMotionValue, useSpring } from "motion/react"
 import { cn } from "@/lib/utils"
+import { Slate } from "./extras"
 import { SunflowerIcon } from "./sunflower"
 
 export const EASE = [0.16, 1, 0.3, 1] as const
@@ -174,7 +175,7 @@ export function Waveform({ className, bars = BARS.length }: { className?: string
 
 /* ---------- section kicker ---------- */
 
-export function SectionLabel({ children, className }: { children: ReactNode; className?: string }) {
+export function SectionLabel({ children, className, scene }: { children: ReactNode; className?: string; scene?: number }) {
   return (
     <p
       className={cn(
@@ -182,6 +183,7 @@ export function SectionLabel({ children, className }: { children: ReactNode; cla
         className,
       )}
     >
+      {scene ? <Slate n={scene} /> : null}
       <SunflowerIcon className="h-[18px] w-[18px] shrink-0 text-sun" />
       <span>{children}</span>
     </p>
@@ -241,7 +243,17 @@ export function WhatsAppIcon({ className }: { className?: string }) {
 
 /* ---------- number that counts up when it scrolls into view ---------- */
 
-export function CountUp({ to, digits = 2, className }: { to: number; digits?: number; className?: string }) {
+export function CountUp({
+  to,
+  digits = 2,
+  className,
+  format,
+}: {
+  to: number
+  digits?: number
+  className?: string
+  format?: (n: number) => string
+}) {
   const ref = useRef<HTMLSpanElement>(null)
   const inView = useInView(ref, { once: true, margin: "0px 0px -10% 0px" })
   const [n, setN] = useState(to)
@@ -266,7 +278,7 @@ export function CountUp({ to, digits = 2, className }: { to: number; digits?: nu
 
   return (
     <span ref={ref} className={cn("tabular-nums", className)}>
-      {String(n).padStart(digits, "0")}
+      {format ? format(n) : String(n).padStart(digits, "0")}
     </span>
   )
 }

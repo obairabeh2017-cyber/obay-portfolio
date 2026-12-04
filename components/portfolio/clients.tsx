@@ -3,8 +3,9 @@
 import { Youtube } from "lucide-react"
 import { CLIENTS, VIDEOS } from "./content"
 import { useLang } from "./lang"
+import { Scribble } from "./extras"
 import { SeedField } from "./sunflower"
-import { Reveal, SectionLabel, SplitWords } from "./ui"
+import { CountUp, Reveal, SectionLabel, SplitWords } from "./ui"
 import { VideoPlayer } from "./video"
 
 type Channel = (typeof CLIENTS)[number]
@@ -22,8 +23,8 @@ function ChannelHeader({ c, compact = false }: { c: Channel; compact?: boolean }
           decoding="async"
           className={
             compact
-              ? "h-14 w-14 rounded-full object-cover ring-1 ring-cream/10"
-              : "h-16 w-16 rounded-full object-cover ring-1 ring-cream/10 md:h-20 md:w-20"
+              ? "h-14 w-14 rounded-full object-cover ring-2 ring-cream/10 transition-[box-shadow] duration-300 hover:ring-sun"
+              : "h-16 w-16 rounded-full object-cover ring-2 ring-cream/10 transition-[box-shadow] duration-300 hover:ring-sun md:h-20 md:w-20"
           }
         />
       </a>
@@ -61,6 +62,8 @@ export function Clients() {
 
   return (
     <section id="clients" className="relative overflow-hidden bg-ink py-28 text-cream md:py-40">
+      <div aria-hidden="true" className="sprocket-edge pointer-events-none absolute inset-x-0 top-3 h-3" />
+      <div aria-hidden="true" className="sprocket-edge pointer-events-none absolute inset-x-0 bottom-3 h-3" />
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <SeedField className="spin-slow absolute -start-[22%] top-1/2 w-[70vw] max-w-[860px] -translate-y-1/2 text-sun/[0.05] [--spin:300s]" />
         <div className="absolute inset-x-0 bottom-0 h-1/2 bg-[radial-gradient(50%_70%_at_50%_100%,rgb(180_35_42/0.16),transparent_70%)]" />
@@ -68,11 +71,36 @@ export function Clients() {
 
       <div className="relative mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
         <div className="flex flex-col items-center text-center">
-          <SectionLabel className="text-sun">{t.clients.label}</SectionLabel>
+          <SectionLabel className="text-sun" scene={3}>{t.clients.label}</SectionLabel>
           <h2 className="mt-5 max-w-5xl text-balance font-display text-[clamp(2.6rem,7vw,6.2rem)] uppercase leading-display">
             <SplitWords text={t.clients.title} />
           </h2>
+          <Scribble className="mx-auto mt-3" />
         </div>
+
+        {/* the numbers behind the names */}
+        <Reveal className="mx-auto mt-12 grid max-w-3xl grid-cols-3 divide-x divide-cream/10 rounded-[1.4rem] bg-cream/[0.04] py-5 ring-1 ring-cream/10 rtl:divide-x-reverse md:mt-14 md:py-6">
+          {[
+            { node: <CountUp to={CLIENTS.length} />, label: t.clients.stats.channels },
+            {
+              node: (
+                <CountUp
+                  to={Math.round(CLIENTS.reduce((a, c) => a + c.subCount, 0) / 100000)}
+                  format={(n) => `${(n / 10).toFixed(1)}M+`}
+                />
+              ),
+              label: t.clients.stats.subs,
+            },
+            { node: <CountUp to={VIDEOS.length} />, label: t.clients.stats.videos },
+          ].map((s, i) => (
+            <div key={i} className="flex flex-col items-center gap-1 px-2 text-center">
+              <span dir="ltr" className="font-display text-4xl leading-none text-sun md:text-6xl">
+                {s.node}
+              </span>
+              <span className="text-xs text-cream/55 md:text-sm">{s.label}</span>
+            </div>
+          ))}
+        </Reveal>
 
         {/* channels with their videos underneath, like a YouTube channel page */}
         <div className="mt-14 space-y-6 md:mt-20">

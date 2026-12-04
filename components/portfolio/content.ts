@@ -47,7 +47,7 @@ export const copy = {
       portraitAlt: "Illustrated portrait of Obay",
       photoAlt: "Obay",
     },
-    clients: { label: "Clients", title: "WORKED WITH GREAT NAMES", visit: "Visit channel", edited: "Videos I edited", play: "Play" },
+    clients: { label: "Clients", title: "WORKED WITH GREAT NAMES", visit: "Visit channel", edited: "Videos I edited", play: "Play", stats: { channels: "channels", subs: "combined subscribers", videos: "videos edited here" } },
     contact: {
       title: "LET'S MAKE",
       title2: "SOMETHING GREAT",
@@ -103,7 +103,7 @@ export const copy = {
       portraitAlt: "رسمة شخصية لأُبي",
       photoAlt: "أُبي",
     },
-    clients: { label: "عملائي", title: "تشرفت بالعمل مع علامات مميزة", visit: "زيارة القناة", edited: "فيديوهات من مونتاجي", play: "تشغيل" },
+    clients: { label: "عملائي", title: "تشرفت بالعمل مع علامات مميزة", visit: "زيارة القناة", edited: "فيديوهات من مونتاجي", play: "تشغيل", stats: { channels: "قنوات", subs: "مشترك مجتمعين", videos: "فيديوهات من مونتاجي هنا" } },
     contact: {
       title: "لنجعل فكرتك",
       title2: "تستحق المشاهدة",
@@ -138,10 +138,10 @@ export const VIDEOS = [
 
 /* Channels Obay edits for. Names, subscriber and video counts as shown on YouTube (Nov 2026). */
 export const CLIENTS = [
-  { id: "inspire", name: "Inspireteam", handle: "@inspireteamsa", href: "https://www.youtube.com/@inspireteamsa", avatar: "/channels/inspireteamsa.jpg", subs: { en: "151K subscribers", ar: "151 ألف مشترك" }, total: { en: "179 videos", ar: "179 فيديو" } },
-  { id: "xsma33", name: "xSMA333", handle: "@xSMA333", href: "https://www.youtube.com/@xSMA333", avatar: "/channels/xsma333.jpg", subs: { en: "3.09M subscribers", ar: "3.09 مليون مشترك" }, total: { en: "248 videos", ar: "248 فيديو" } },
-  { id: "reybad", name: "Reybad - ريباد", handle: "@reybad", href: "https://www.youtube.com/@reybad", avatar: "/channels/reybad.jpg", subs: { en: "1.44M subscribers", ar: "1.44 مليون مشترك" }, total: { en: "578 videos", ar: "578 فيديو" } },
-  { id: "mdwnh", name: "مدونة ستوديو", handle: "@Mdwn.c", href: "https://www.youtube.com/@Mdwn.c", avatar: "/channels/mdwnc.jpg", subs: { en: "37.3K subscribers", ar: "37.3 ألف مشترك" }, total: { en: "101 videos", ar: "101 فيديو" } },
+  { id: "inspire", subCount: 151000, name: "Inspireteam", handle: "@inspireteamsa", href: "https://www.youtube.com/@inspireteamsa", avatar: "/channels/inspireteamsa.jpg", subs: { en: "151K subscribers", ar: "151 ألف مشترك" }, total: { en: "179 videos", ar: "179 فيديو" } },
+  { id: "xsma33", subCount: 3090000, name: "xSMA333", handle: "@xSMA333", href: "https://www.youtube.com/@xSMA333", avatar: "/channels/xsma333.jpg", subs: { en: "3.09M subscribers", ar: "3.09 مليون مشترك" }, total: { en: "248 videos", ar: "248 فيديو" } },
+  { id: "reybad", subCount: 1440000, name: "Reybad - ريباد", handle: "@reybad", href: "https://www.youtube.com/@reybad", avatar: "/channels/reybad.jpg", subs: { en: "1.44M subscribers", ar: "1.44 مليون مشترك" }, total: { en: "578 videos", ar: "578 فيديو" } },
+  { id: "mdwnh", subCount: 37300, name: "مدونة ستوديو", handle: "@Mdwn.c", href: "https://www.youtube.com/@Mdwn.c", avatar: "/channels/mdwnc.jpg", subs: { en: "37.3K subscribers", ar: "37.3 ألف مشترك" }, total: { en: "101 videos", ar: "101 فيديو" } },
 ] as const
 
 export const SOCIALS = [

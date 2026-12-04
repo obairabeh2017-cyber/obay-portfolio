@@ -417,6 +417,43 @@
   animation: sf-seeds 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
 }
 
+/* film perforations along a dark section's edge */
+.sprocket-edge {
+  background-image: radial-gradient(circle, rgb(244 234 214 / 0.13) 0 3px, transparent 3.5px);
+  background-size: 22px 12px;
+  background-position: center;
+}
+
+/* the "THE EDITOR" sticker gives a little shake now and then */
+@keyframes wiggle {
+  0%, 86%, 100% { transform: rotate(0deg); }
+  89% { transform: rotate(-7deg) scale(1.06); }
+  92% { transform: rotate(6deg) scale(1.06); }
+  95% { transform: rotate(-3deg); }
+}
+.wiggle {
+  animation: wiggle 5.5s ease-in-out 2.5s infinite;
+}
+
+/* scroll cue: the wheel rolls down */
+@keyframes scroll-wheel {
+  0% { transform: translateY(0); opacity: 1; }
+  70% { transform: translateY(7px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+.scroll-wheel {
+  animation: scroll-wheel 1.6s ease-in-out infinite;
+}
+
+/* the monitor's light breathes on the desk */
+@keyframes monitor-glow {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 0.95; }
+}
+.monitor-glow {
+  animation: monitor-glow 3.2s ease-in-out infinite;
+}
+
 /* ===== scrollbar ===== */
 html {
   scrollbar-width: thin;

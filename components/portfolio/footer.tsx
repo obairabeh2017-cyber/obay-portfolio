@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import { motion } from "motion/react"
 import { ArrowUp, ArrowUpRight } from "lucide-react"
 import { SOCIALS } from "./content"
 import { useLang } from "./lang"
@@ -86,7 +87,16 @@ export function Footer() {
           ) : (
             <>
               <Sunflower seeds={300} className="spin-slow me-[0.01em] inline-block h-[0.86em] w-[0.86em] align-baseline [--spin:40s]" />
-              BAY
+              {Array.from("BAY").map((c, i) => (
+                <motion.span
+                  key={c + i}
+                  className="inline-block"
+                  whileHover={{ y: "-0.08em", rotate: i % 2 ? 3 : -3, color: "var(--cream)" }}
+                  transition={{ type: "spring", stiffness: 400, damping: 14 }}
+                >
+                  {c}
+                </motion.span>
+              ))}
             </>
           )}
         </p>

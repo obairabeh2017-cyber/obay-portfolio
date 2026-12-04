@@ -6,6 +6,7 @@ import { ArrowUpRight, Youtube } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { CLIENTS, VIDEOS, type Category } from "./content"
 import { useLang } from "./lang"
+import { Scribble } from "./extras"
 import { SeedField } from "./sunflower"
 import { VideoPlayer } from "./video"
 import { CountUp, EASE, pad, Reveal, SectionLabel, SplitWords } from "./ui"
@@ -29,10 +30,11 @@ export function Work() {
       <div className="relative mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
         <header className="flex flex-wrap items-end justify-between gap-x-10 gap-y-8">
           <div>
-            <SectionLabel className="text-sun">{t.work.label}</SectionLabel>
+            <SectionLabel className="text-sun" scene={1}>{t.work.label}</SectionLabel>
             <h2 className="mt-5 font-display text-[clamp(3.4rem,11vw,9.5rem)] uppercase leading-display">
               <SplitWords text={t.work.title} />
             </h2>
+            <Scribble className="mt-2" />
           </div>
           <Reveal className="flex items-center gap-4 pb-2 sm:gap-6" delay={0.2}>
             <p className="flex items-baseline gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-cream/50 rtl:text-sm">
@@ -103,7 +105,7 @@ export function Work() {
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96 }}
                 transition={{ duration: 0.5, ease: EASE }}
-                className="group min-w-0 overflow-hidden rounded-2xl bg-ink-2 ring-1 ring-cream/10 transition-[box-shadow] duration-500 hover:ring-sun/60 md:rounded-[1.6rem]"
+                className="group min-w-0 overflow-hidden rounded-2xl bg-ink-2 ring-1 ring-cream/10 transition-[box-shadow,--tw-ring-color] duration-500 hover:shadow-[0_30px_70px_-30px_rgb(246_185_30/0.45)] hover:ring-sun/60 md:rounded-[1.6rem]"
               >
                 <VideoPlayer id={v.id} title={v.title} playLabel={t.clients.play} />
                 <figcaption className="flex items-start justify-between gap-4 px-4 py-4 md:px-5">

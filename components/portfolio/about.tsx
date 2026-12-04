@@ -3,6 +3,7 @@
 import { useRef } from "react"
 import { motion, useScroll, useTransform } from "motion/react"
 import { ArrowUpRight } from "lucide-react"
+import { Scribble, Tilt } from "./extras"
 import { useLang } from "./lang"
 import { Sunflower, SunflowerIcon } from "./sunflower"
 import { pad, Reveal, SectionLabel, SplitWords } from "./ui"
@@ -25,6 +26,7 @@ export function About() {
           </motion.div>
 
           <motion.figure style={{ y: portraitY }} className="relative">
+            <Tilt>
             <div className="rotate-[-2.5deg] rounded-[2rem] bg-paper p-2.5 shadow-[0_50px_90px_-40px_rgb(23_17_12/0.6)] ring-1 ring-ink/10 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:rotate-0">
               <div dir="ltr" className="flex items-center gap-1.5 px-3 pb-2.5 pt-1.5">
                 <span className="h-2.5 w-2.5 rounded-full bg-crimson" />
@@ -40,6 +42,7 @@ export function About() {
                 className="aspect-square w-full rounded-[1.6rem] object-cover"
               />
             </div>
+            </Tilt>
           </motion.figure>
 
           <motion.div style={{ y: stickerY }} className="absolute -bottom-6 start-[-4%] z-10 flex items-end sm:start-[-10%]">
@@ -61,10 +64,11 @@ export function About() {
 
         {/* ---- text ---- */}
         <div>
-          <SectionLabel className="text-petal">{t.about.label}</SectionLabel>
+          <SectionLabel className="text-petal" scene={2}>{t.about.label}</SectionLabel>
           <h2 className="mt-5 text-balance font-display text-[clamp(2.8rem,6.4vw,5.8rem)] uppercase leading-display">
             <SplitWords text={t.about.title} />
           </h2>
+          <Scribble className="mt-3" color="var(--crimson)" />
           <Reveal delay={0.1}>
             <p className="mt-8 max-w-xl text-lg leading-relaxed text-ink/75 md:text-xl md:leading-relaxed">{t.about.desc}</p>
           </Reveal>

@@ -51,12 +51,14 @@ export function Nav() {
   const { t, isRtl } = useLang()
   const [active, setActive] = useState<(typeof SECTIONS)[number]>("home")
   const [hidden, setHidden] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const [menu, setMenu] = useState(false)
   const { scrollY, scrollYProgress } = useScroll()
   const progress = useSpring(scrollYProgress, { stiffness: 160, damping: 30, mass: 0.3 })
 
   useMotionValueEvent(scrollY, "change", (y) => {
     const prev = scrollY.getPrevious() ?? 0
+    setScrolled(y > 40)
     setHidden(y > 320 && y > prev + 2)
     if (y < prev - 2 || y < 120) setHidden(false)
   })
@@ -99,7 +101,14 @@ export function Nav() {
         animate={{ y: hidden && !menu ? "-130%" : "0%" }}
         transition={{ duration: 0.5, ease: EASE }}
       >
-        <nav className="mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full border border-ink/10 bg-paper/75 p-1.5 shadow-[0_14px_40px_-20px_rgb(23_17_12/0.5)] backdrop-blur-xl backdrop-saturate-150">
+        <nav
+          className={cn(
+            "mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full border p-1.5 backdrop-blur-xl backdrop-saturate-150 transition-[background-color,box-shadow,border-color] duration-500",
+            scrolled
+              ? "border-ink/15 bg-paper/90 shadow-[0_18px_44px_-18px_rgb(23_17_12/0.6)]"
+              : "border-ink/10 bg-paper/70 shadow-[0_14px_40px_-24px_rgb(23_17_12/0.4)]",
+          )}
+        >
           <a href="#home" className="group flex items-center gap-2.5 rounded-full pe-3" aria-label={t.nav.home}>
             <span className="relative grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-full bg-sun ring-1 ring-ink/10">
               <img

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { AnimatePresence, motion, useMotionValue, useScroll, useSpring, useTransform } from "motion/react"
-import { ArrowDown, ArrowRight, Instagram, Pointer } from "lucide-react"
+import { ArrowRight, Instagram, Pointer } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { ObayCharacter, SpeechBubble } from "./character"
 import { copy, IDLE_LINES, type Mood } from "./content"
@@ -46,7 +46,9 @@ function HeroName({ outline = false, sticker = false }: { outline?: boolean; sti
           transition={{ delay: 0.95, type: "spring", stiffness: 260, damping: 14 }}
           className="absolute -top-[0.02em] end-[-0.32em] whitespace-nowrap rounded-full bg-crimson px-[0.6em] py-[0.32em] font-display text-[0.105em] uppercase leading-none tracking-wide text-cream shadow-[0_10px_24px_-10px_rgb(110_26_28/0.8)] rtl:end-[-0.5em] rtl:text-[0.12em]"
         >
-          {t.hero.title[1]} {t.hero.title[2]}
+          <span className="wiggle inline-block">
+            {t.hero.title[1]} {t.hero.title[2]}
+          </span>
         </motion.span>
       )}
     </span>
@@ -228,7 +230,7 @@ export function Hero() {
               <span className="rec-dot h-2 w-2 rounded-full bg-crimson" />
             </span>
             <span className="font-mono text-[11px] font-medium uppercase tracking-[0.24em] text-ink/80 rtl:text-[13px] rtl:font-semibold">
-              {t.hero.kicker}
+              <CyclingRole />
             </span>
           </motion.p>
 
@@ -311,12 +313,43 @@ export function Hero() {
               className="mt-3 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.28em] text-ink/60 transition-colors hover:text-ink rtl:text-[13px]"
             >
               {t.hero.scroll}
-              <ArrowDown className="h-3.5 w-3.5 animate-bounce" />
+              <span aria-hidden="true" className="relative grid h-6 w-4 justify-items-center rounded-full border-[1.5px] border-current pt-1">
+                <span className="scroll-wheel h-1.5 w-[2px] rounded-full bg-current" />
+              </span>
             </a>
           </motion.div>
         </div>
       </motion.div>
     </section>
+  )
+}
+
+/* the kicker cycles through what he does */
+function CyclingRole() {
+  const { t } = useLang()
+  const roles = [t.hero.kicker, ...t.marquee]
+  const [i, setI] = useState(0)
+  useEffect(() => {
+    setI(0)
+    const id = window.setInterval(() => setI((n) => (n + 1) % roles.length), 2600)
+    return () => window.clearInterval(id)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [t])
+  return (
+    <span className="relative inline-grid overflow-hidden">
+      <AnimatePresence mode="popLayout" initial={false}>
+        <motion.span
+          key={roles[i]}
+          initial={{ y: "110%", opacity: 0 }}
+          animate={{ y: "0%", opacity: 1 }}
+          exit={{ y: "-110%", opacity: 0 }}
+          transition={{ duration: 0.45, ease: EASE }}
+          className="whitespace-nowrap"
+        >
+          {roles[i]}
+        </motion.span>
+      </AnimatePresence>
+    </span>
   )
 }
 
