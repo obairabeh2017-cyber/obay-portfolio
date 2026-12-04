@@ -1,6 +1,7 @@
 "use client"
 
-import type { CSSProperties } from "react"
+import { useRef, type CSSProperties } from "react"
+import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform, useVelocity } from "motion/react"
 import { cn } from "@/lib/utils"
 import { useLang } from "./lang"
 import { SunflowerIcon } from "./sunflower"
@@ -45,8 +46,22 @@ function Tape({
 
 export function Tapes() {
   const { t } = useLang()
+  const ref = useRef<HTMLDivElement>(null)
+  const reduce = useReducedMotion()
+  const { scrollY } = useScroll()
+  const velocity = useSpring(useVelocity(scrollY), { stiffness: 90, damping: 30 })
+  // the tapes lean into the scroll…
+  const skew = useTransform(velocity, [-2500, 0, 2500], [4, 0, -4])
+
+  // …and run faster with it, backwards when scrolling up (like scrubbing a reel)
+  useMotionValueEvent(velocity, "change", (v) => {
+    if (reduce || !ref.current) return
+    const rate = Math.abs(v) < 30 ? 1 : Math.max(-6, Math.min(6, v / 350 + Math.sign(v)))
+    ref.current.querySelectorAll(".marquee-track").forEach((el) => el.getAnimations().forEach((a) => (a.playbackRate = rate)))
+  })
+
   return (
-    <div aria-hidden="true" className="pointer-events-none relative z-30 -my-16 h-32 md:-my-20 md:h-40">
+    <motion.div ref={ref} style={{ skewY: skew }} aria-hidden="true" className="pointer-events-none relative z-30 -my-16 h-32 md:-my-20 md:h-40">
       <Tape
         items={t.marquee}
         reverse
@@ -59,6 +74,6 @@ export function Tapes() {
         iconClass="text-crimson"
         disk="#17110c"
       />
-    </div>
+    </motion.div>
   )
 }

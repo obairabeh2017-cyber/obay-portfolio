@@ -147,8 +147,27 @@ export const CLIENTS = [
 export const SOCIALS = [
   { id: "yt", href: "https://www.youtube.com/@OB4Y", label: "YouTube", handle: "@OB4Y" },
   { id: "ig", href: "https://www.instagram.com/ob4yy/", label: "Instagram", handle: "@ob4yy" },
+  { id: "x", href: "https://x.com/OB4AY", label: "X", handle: "@OB4AY" },
   { id: "wa", href: "https://wa.me/218912518867", label: "WhatsApp", handle: null },
 ] as const
+
+/* what Obay says to himself when nobody is poking him */
+export const IDLE_LINES: Record<Lang, { text: string; mood: Mood }[]> = {
+  en: [
+    { text: "Hi!", mood: "happy" },
+    { text: "Coffee first ☕", mood: "coffee" },
+    { text: "Rendering…", mood: "neutral" },
+    { text: "Let's edit!", mood: "happy" },
+    { text: "One more cut", mood: "coffee" },
+  ],
+  ar: [
+    { text: "أهلاً!", mood: "happy" },
+    { text: "القهوة أول ☕", mood: "coffee" },
+    { text: "لحظة… أرندر", mood: "neutral" },
+    { text: "يلا نبدأ!", mood: "happy" },
+    { text: "قصّة وحدة بعد", mood: "coffee" },
+  ],
+}
 
 export const CHARACTER: Record<Mood, string> = {
   neutral: "/obay-character-neutral.png",

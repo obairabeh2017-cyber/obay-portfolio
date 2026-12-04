@@ -8,7 +8,7 @@ import { CLIENTS, VIDEOS, type Category } from "./content"
 import { useLang } from "./lang"
 import { SeedField } from "./sunflower"
 import { VideoPlayer } from "./video"
-import { EASE, pad, Reveal, SectionLabel, SplitWords } from "./ui"
+import { CountUp, EASE, pad, Reveal, SectionLabel, SplitWords } from "./ui"
 
 type Filter = "all" | Category
 const FILTERS: Filter[] = ["all", "gaming", "squad"]
@@ -36,7 +36,7 @@ export function Work() {
           </div>
           <Reveal className="flex items-center gap-4 pb-2 sm:gap-6" delay={0.2}>
             <p className="flex items-baseline gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-cream/50 rtl:text-sm">
-              <span className="font-display text-6xl leading-none tracking-normal text-sun">{pad(VIDEOS.length)}</span>
+              <span className="font-display text-6xl leading-none tracking-normal text-sun"><CountUp to={VIDEOS.length} /></span>
               {t.work.projects}
             </p>
             <a

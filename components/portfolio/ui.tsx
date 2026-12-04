@@ -238,3 +238,35 @@ export function WhatsAppIcon({ className }: { className?: string }) {
     </svg>
   )
 }
+
+/* ---------- number that counts up when it scrolls into view ---------- */
+
+export function CountUp({ to, digits = 2, className }: { to: number; digits?: number; className?: string }) {
+  const ref = useRef<HTMLSpanElement>(null)
+  const inView = useInView(ref, { once: true, margin: "0px 0px -10% 0px" })
+  const [n, setN] = useState(to)
+  const started = useRef(false)
+
+  useEffect(() => {
+    if (!inView || started.current) return
+    started.current = true
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    const t0 = performance.now()
+    const dur = 1100
+    let raf = 0
+    const tick = (now: number) => {
+      const p = Math.min(1, (now - t0) / dur)
+      setN(Math.round(to * (1 - Math.pow(1 - p, 3))))
+      if (p < 1) raf = requestAnimationFrame(tick)
+    }
+    setN(0)
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [inView, to])
+
+  return (
+    <span ref={ref} className={cn("tabular-nums", className)}>
+      {String(n).padStart(digits, "0")}
+    </span>
+  )
+}

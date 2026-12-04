@@ -5,7 +5,7 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } fr
 import { ArrowUpRight, Menu, X } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { SOCIALS } from "./content"
-import { useLang } from "./lang"
+import { loadArabicFonts, useLang } from "./lang"
 import { SocialIcon } from "./social-icon"
 import { Sunflower } from "./sunflower"
 import { EASE } from "./ui"
@@ -19,6 +19,8 @@ function LangSwitch({ className }: { className?: string }) {
     <button
       type="button"
       onClick={toggle}
+      onPointerEnter={() => loadArabicFonts()}
+      onFocus={() => loadArabicFonts()}
       dir="ltr"
       aria-label={t.nav.switchTo}
       className={cn("relative flex h-10 items-center rounded-full bg-ink/[0.06] p-1 ring-1 ring-ink/10", className)}

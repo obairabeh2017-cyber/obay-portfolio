@@ -1,14 +1,15 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { AnimatePresence, motion, useScroll, useTransform } from "motion/react"
+import { AnimatePresence, motion, useMotionValue, useScroll, useSpring, useTransform } from "motion/react"
 import { ArrowDown, ArrowRight, Instagram, Pointer } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { ObayCharacter, SpeechBubble } from "./character"
-import { copy, type Mood } from "./content"
+import { copy, IDLE_LINES, type Mood } from "./content"
 import { useLang } from "./lang"
 import { RotatingBadge, SeedField, Sunflower } from "./sunflower"
-import { EASE, Magnetic, Timecode, Waveform } from "./ui"
+import { EditorHud, EditorHudChip } from "./hud"
+import { EASE, Magnetic } from "./ui"
 
 const NEXT_MOOD: Record<Mood, Mood> = { happy: "coffee", coffee: "neutral", neutral: "happy" }
 
@@ -30,9 +31,9 @@ function HeroName({ outline = false, sticker = false }: { outline?: boolean; sti
         <span key={`${ch}-${i}`} className="-my-[0.18em] inline-block overflow-hidden py-[0.18em] align-top rtl:-my-[0.32em] rtl:py-[0.5em]">
           <motion.span
             className="inline-block"
-            initial={{ y: "115%" }}
-            animate={{ y: "0%" }}
-            transition={{ delay: 0.25 + i * 0.07, duration: 1.15, ease: EASE }}
+            initial={isRtl ? { y: "18%", clipPath: "inset(-60% -20% -60% 100%)" } : { y: "115%" }}
+            animate={isRtl ? { y: "0%", clipPath: "inset(-60% -20% -60% -20%)" } : { y: "0%" }}
+            transition={isRtl ? { delay: 0.35, duration: 1.4, ease: EASE } : { delay: 0.25 + i * 0.07, duration: 1.15, ease: EASE }}
           >
             {ch}
           </motion.span>
@@ -54,9 +55,39 @@ function HeroName({ outline = false, sticker = false }: { outline?: boolean; sti
 
 export function Hero() {
   const { t, isRtl } = useLang()
-  const [mood, setMood] = useState<Mood>("neutral")
+  const { lang } = useLang()
+  const [mood, setMoodRaw] = useState<Mood>("neutral")
+  const [line, setLine] = useState<string | null>(null)
   const [poked, setPoked] = useState(false)
   const ref = useRef<HTMLElement>(null)
+  const lastTouch = useRef(0)
+
+  // any interaction takes over from the idle loop for a few seconds
+  const setMood: typeof setMoodRaw = (m) => {
+    lastTouch.current = Date.now()
+    setLine(null)
+    setMoodRaw(m)
+  }
+
+  // when left alone he talks to himself: a new line and face every few seconds
+  useEffect(() => {
+    setLine(null)
+    let i = 0
+    const id = window.setInterval(() => {
+      if (document.hidden || Date.now() - lastTouch.current < 6000) return
+      if (ref.current && ref.current.getBoundingClientRect().bottom < 0) return
+      const next = IDLE_LINES[lang][i++ % IDLE_LINES[lang].length]
+      setMoodRaw(next.mood)
+      setLine(next.text)
+    }, 4200)
+    return () => window.clearInterval(id)
+  }, [lang])
+
+  // the sunflower leans gently toward the pointer
+  const px = useMotionValue(0)
+  const py = useMotionValue(0)
+  const fx = useSpring(px, { stiffness: 60, damping: 18 })
+  const fy = useSpring(py, { stiffness: 60, damping: 18 })
 
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] })
   const flowerRotate = useTransform(scrollYProgress, [0, 1], [0, 80])
@@ -66,15 +97,15 @@ export function Hero() {
 
   // he looks up from his coffee when you arrive…
   useEffect(() => {
-    const id = window.setTimeout(() => setMood((m) => (m === "neutral" ? "happy" : m)), 1400)
+    const id = window.setTimeout(() => setMoodRaw((m) => (m === "neutral" ? "happy" : m)), 1400)
     return () => window.clearTimeout(id)
   }, [])
 
   // …and gets unimpressed when you leave the page
   useEffect(() => {
     const root = document.documentElement
-    const leave = () => setMood("neutral")
-    const enter = () => setMood((m) => (m === "neutral" ? "happy" : m))
+    const leave = () => setMoodRaw("neutral")
+    const enter = () => setMoodRaw((m) => (m === "neutral" ? "happy" : m))
     root.addEventListener("mouseleave", leave)
     root.addEventListener("mouseenter", enter)
     return () => {
@@ -85,11 +116,25 @@ export function Hero() {
 
   const poke = () => {
     setPoked(true)
-    setMood((m) => NEXT_MOOD[m])
+    setMood(NEXT_MOOD[mood])
   }
 
   return (
-    <section id="home" ref={ref} className="hero relative isolate overflow-hidden bg-cream">
+    <section
+      id="home"
+      ref={ref}
+      className="hero relative isolate overflow-hidden bg-cream"
+      onPointerMove={(e) => {
+        if (e.pointerType !== "mouse") return
+        const r = e.currentTarget.getBoundingClientRect()
+        px.set(((e.clientX - r.left) / r.width - 0.5) * 36)
+        py.set(((e.clientY - r.top) / r.height - 0.5) * 24)
+      }}
+      onPointerLeave={() => {
+        px.set(0)
+        py.set(0)
+      }}
+    >
       {/* backdrop */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-[radial-gradient(60%_55%_at_50%_68%,rgb(246_185_30/0.32),transparent_72%)]" />
@@ -98,7 +143,7 @@ export function Hero() {
       </div>
 
       {/* 1 · sunflower halo behind the head */}
-      <motion.div aria-hidden="true" className="hero-flower z-0" style={{ rotate: flowerRotate, scale: flowerScale }}>
+      <motion.div aria-hidden="true" className="hero-flower z-0" style={{ rotate: flowerRotate, scale: flowerScale, x: fx, y: fy }}>
         <div className="spin-slow h-full w-full [--spin:140s]">
           <Sunflower bloom delay={0.1} className="h-full w-full drop-shadow-[0_30px_40px_rgb(122_58_8/0.18)]" />
         </div>
@@ -124,7 +169,13 @@ export function Hero() {
           transition={{ delay: 0.3, type: "spring", stiffness: 110, damping: 17 }}
           className="block h-full w-full cursor-pointer focus-visible:outline-none"
         >
-          <ObayCharacter mood={mood} alt={t.hero.alt} eager className="h-full w-full" />
+          <motion.div
+            className="h-full w-full origin-bottom"
+            animate={{ scaleY: [1, 1.014, 1], scaleX: [1, 0.996, 1] }}
+            transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
+          >
+            <ObayCharacter mood={mood} alt={t.hero.alt} eager className="h-full w-full" />
+          </motion.div>
         </motion.button>
       </div>
 
@@ -144,7 +195,7 @@ export function Hero() {
       )}
 
       {/* speech bubble + poke hint */}
-      <SpeechBubble text={t.hero.bubble[mood]} large className="hero-bubble z-40" />
+      <SpeechBubble text={line ?? t.hero.bubble[mood]} large className="hero-bubble z-40" />
       <AnimatePresence>
         {!poked && (
           <motion.span
@@ -198,7 +249,9 @@ export function Hero() {
             style={{ y: nameY }}
             className="pointer-events-none absolute inset-y-0 start-5 hidden items-center pb-[16svh] sm:start-8 lg:start-12 wide:flex"
           >
-            <HeroName sticker />
+            <div className="float-y [animation-duration:6s]">
+              <HeroName sticker />
+            </div>
           </motion.div>
         )}
 
@@ -219,6 +272,14 @@ export function Hero() {
             {t.hero.subtitle}
           </motion.p>
           <HeroActions setMood={setMood} className="mt-6 justify-center" />
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1, duration: 0.8, ease: EASE }}
+            className="mt-4"
+          >
+            <EditorHudChip />
+          </motion.div>
         </div>
 
         {/* wide layout: actions bottom-start, studio chips bottom-end */}
@@ -244,18 +305,7 @@ export function Hero() {
             transition={{ delay: 0.9, duration: 0.9, ease: EASE }}
             className="pointer-events-auto flex flex-col items-end gap-2.5"
           >
-            <div className="flex items-center gap-2.5 rounded-full bg-ink px-4 py-2.5 font-mono text-[11px] text-cream shadow-[0_14px_30px_-14px_rgb(23_17_12/0.7)]">
-              <span className="rec-dot h-2 w-2 rounded-full bg-crimson" />
-              <span className="tracking-[0.2em]">REC</span>
-              <span className="text-cream/30">|</span>
-              <Timecode start={12} />
-              <span className="text-cream/30">|</span>
-              <span className="text-sun">25 FPS</span>
-            </div>
-            <div className="flex items-center gap-3 rounded-full bg-paper/80 px-4 py-2.5 ring-1 ring-ink/10 backdrop-blur">
-              <Waveform className="text-petal" />
-              <span className="font-mono text-[11px] text-ink/55">48 kHz</span>
-            </div>
+            <EditorHud />
             <a
               href="#work"
               className="mt-3 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.28em] text-ink/60 transition-colors hover:text-ink rtl:text-[13px]"

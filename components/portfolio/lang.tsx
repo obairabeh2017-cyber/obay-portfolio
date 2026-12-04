@@ -22,11 +22,56 @@ export function useLang() {
 
 const EASE = [0.76, 0, 0.24, 1] as const
 
+/* Thmanyah faces the Arabic version uses; loading them early means the Arabic
+   page (and the wipe's «أُبي») never shows a fallback font. */
+let arabicFonts: Promise<unknown> | null = null
+export function loadArabicFonts() {
+  if (typeof document === "undefined" || !document.fonts) return Promise.resolve()
+  arabicFonts ??= Promise.all(
+    ['400 1em "Thmanyah Display"', '400 1em "Thmanyah Text"', '600 1em "Thmanyah Text"'].map((f) =>
+      document.fonts.load(f, "أبي").catch(() => null),
+    ),
+  )
+  return arabicFonts
+}
+
+function WipeName({ lang }: { lang: Lang }) {
+  const [ready, setReady] = useState(lang === "en")
+  useEffect(() => {
+    if (lang === "ar") loadArabicFonts().then(() => setReady(true))
+  }, [lang])
+  return (
+    <motion.span
+      initial={{ opacity: 0, y: 12 }}
+      animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+      transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+      className={
+        lang === "ar"
+          ? "font-arabic text-6xl leading-[1.4] text-ink md:text-8xl"
+          : "font-display text-5xl uppercase text-ink md:text-7xl"
+      }
+    >
+      {lang === "ar" ? "أُبي" : "Obay"}
+    </motion.span>
+  )
+}
+
 export function LangProvider({ children }: { children: ReactNode }) {
   const [lang, setLang] = useState<Lang>("en")
   const [wipe, setWipe] = useState<Lang | null>(null)
   const busy = useRef(false)
   const reduce = useReducedMotion()
+
+  useEffect(() => {
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
+    if (saveData) return
+    const start = () => loadArabicFonts()
+    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }
+    const id = w.requestIdleCallback ? w.requestIdleCallback(start, { timeout: 4000 }) : window.setTimeout(start, 2500)
+    return () => {
+      if (!w.requestIdleCallback) window.clearTimeout(id)
+    }
+  }, [])
 
   useEffect(() => {
     const root = document.documentElement
@@ -42,16 +87,19 @@ export function LangProvider({ children }: { children: ReactNode }) {
       return
     }
     busy.current = true
-    if (next === "ar")
-      for (const f of ['400 1em "Thmanyah Display"', '400 1em "Thmanyah Text"', '600 1em "Thmanyah Text"'])
-        document.fonts?.load(f, "أبي").catch(() => {})
+    const fontsReady = next === "ar" ? loadArabicFonts() : Promise.resolve()
     setWipe(next)
-    // swap the copy while the screen is covered, then reveal
-    window.setTimeout(() => setLang(next), 560)
-    window.setTimeout(() => {
-      setWipe(null)
-      busy.current = false
-    }, 720)
+    // swap the copy while the screen is covered: wait for the wipe to close AND
+    // for Thmanyah (at most ~2s on a slow connection), then reveal
+    const covered = new Promise((r) => window.setTimeout(r, 560))
+    const capped = Promise.race([fontsReady, new Promise((r) => window.setTimeout(r, 2200))])
+    Promise.all([covered, capped]).then(() => {
+      setLang(next)
+      window.setTimeout(() => {
+        setWipe(null)
+        busy.current = false
+      }, 180)
+    })
   }, [lang, reduce])
 
   const value = useMemo<LangContextValue>(
@@ -75,7 +123,7 @@ export function LangProvider({ children }: { children: ReactNode }) {
           >
             <div className="flex flex-col items-center gap-5">
               <Sunflower detail="simple" seeds={160} className="spin-slow h-28 w-28 [--spin:3s] md:h-36 md:w-36" />
-              <span className="font-display text-5xl uppercase text-ink md:text-7xl">{wipe === "ar" ? "أُبي" : "Obay"}</span>
+              <WipeName lang={wipe} />
             </div>
           </motion.div>
         )}

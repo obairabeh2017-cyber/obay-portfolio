@@ -123,7 +123,7 @@ export function Contact() {
         </Reveal>
 
         {/* channels */}
-        <div className="mx-auto mt-12 grid max-w-6xl gap-3 sm:grid-cols-3 md:mt-16 md:gap-4">
+        <div className="mx-auto mt-12 grid max-w-6xl gap-3 sm:grid-cols-2 md:mt-16 md:gap-4 lg:grid-cols-4">
           {SOCIALS.map((s, i) => (
             <Reveal key={s.id} delay={i * 0.08}>
               <a
